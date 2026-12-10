@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">ExamForge</string>
+    <string name="nav_library">Exams</string>
+    <string name="nav_results">Results</string>
+    <string name="nav_history">My Scores</string>
+    <string name="upload_pdf_cta">Upload PDF &amp; Generate Exam</string>
+    <string name="select_pdf_button">Choose PDF File</string>
+    <string name="generate_exam_button">Generate &amp; Publish Exam</string>
+    <string name="take_exam_button">Take Exam</string>
+    <string name="review_questions_button">Add Questions</string>
+    <string name="submit_exam_button">Submit Exam</string>
+    <string name="retake_exam_button">Retake Exam</string>
+    <string name="back_to_library_button">Back to Exams</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="export_pdf_button">Download PDF</string>
+    <string name="export_excel_button">Download Excel</string>
+</resources>
