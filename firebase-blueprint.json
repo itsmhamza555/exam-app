@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated teacher or student profile containing display name, roll number, and role.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Student or teacher full name."
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Student roll number or teacher identifier."
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified Google account email."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher"],
+          "description": "Access role ('student' or 'teacher')."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "fullName", "rollNumber", "email", "role", "createdAt", "updatedAt"]
+    },
+    "TeacherGrant": {
+      "title": "TeacherGrant",
+      "description": "Marker document granting teacher privileges to a verified UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Email of the teacher account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Online exam generated from a PDF uploaded by the teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase UID of the teacher who published the exam."
+        },
+        "teacherEmail": {
+          "type": "string",
+          "description": "Email of the teacher."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the exam."
+        },
+        "pdfFileName": {
+          "type": "string",
+          "description": "Original PDF filename used to generate questions."
+        },
+        "pdfPageCount": {
+          "type": "integer",
+          "description": "Total pages in the source PDF."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"],
+          "description": "Difficulty level."
+        },
+        "questionStyle": {
+          "type": "string",
+          "enum": ["Multiple Choice", "True / False", "Mixed"],
+          "description": "Question format."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Countdown timer duration in minutes (0 for untimed)."
+        },
+        "questionCount": {
+          "type": "integer",
+          "description": "Number of questions in the exam."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the exam is visible to students."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "teacherId",
+        "teacherEmail",
+        "title",
+        "pdfFileName",
+        "pdfPageCount",
+        "difficulty",
+        "questionStyle",
+        "durationMinutes",
+        "questionCount",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Individual exam question belonging to an exam.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "description": "Parent exam document ID."
+        },
+        "teacherId": {
+          "type": "string",
+          "description": "Creator teacher UID."
+        },
+        "orderIndex": {
+          "type": "integer",
+          "description": "Zero-based display order."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Question prompt text."
+        },
+        "options": {
+          "type": "array",
+          "description": "List of 2 to 6 answer options."
+        },
+        "correctIndex": {
+          "type": "integer",
+          "description": "Zero-based index of the correct option."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Answer explanation shown after submission."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Denormalized visibility flag matching parent exam."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "examId",
+        "teacherId",
+        "orderIndex",
+        "prompt",
+        "options",
+        "correctIndex",
+        "explanation",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Immutable student exam submission including name, roll number, score, and answers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Student Firebase Auth UID."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student full name at submission time."
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Student roll number at submission time."
+        },
+        "studentEmail": {
+          "type": "string",
+          "description": "Student email address."
+        },
+        "examId": {
+          "type": "string",
+          "description": "Taken exam document ID."
+        },
+        "examTitle": {
+          "type": "string",
+          "description": "Title of the taken exam."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in the exam."
+        },
+        "percentage": {
+          "type": "integer",
+          "description": "Rounded score percentage (0-100)."
+        },
+        "gradeLetter": {
+          "type": "string",
+          "description": "Letter grade (A-F)."
+        },
+        "passed": {
+          "type": "boolean",
+          "description": "Whether student met the passing threshold."
+        },
+        "elapsedSeconds": {
+          "type": "integer",
+          "description": "Time spent taking the exam in seconds."
+        },
+        "autoSubmittedByTimer": {
+          "type": "boolean",
+          "description": "True if submitted automatically when countdown reached 00:00."
+        },
+        "answers": {
+          "type": "array",
+          "description": "Per-question answer snapshot for review."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of submission (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "rollNumber",
+        "studentEmail",
+        "examId",
+        "examTitle",
+        "score",
+        "totalQuestions",
+        "percentage",
+        "gradeLetter",
+        "passed",
+        "elapsedSeconds",
+        "autoSubmittedByTimer",
+        "answers",
+        "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles storing student name, roll number, and role."
+    },
+    "/teachers/{teacherUid}": {
+      "schema": { "$ref": "#/entities/TeacherGrant" },
+      "description": "Authorized teacher UID grant records."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Online exams created by the teacher from PDF documents."
+    },
+    "/exams/{examId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Questions belonging to a published or draft exam."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Immutable student exam submissions with roll numbers and scores."
+    }
+  }
+}

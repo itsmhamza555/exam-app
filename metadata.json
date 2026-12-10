@@ -1,0 +1,6 @@
+{
+  "name": "ExamForge",
+  "description": "Upload PDF study materials to generate AI-powered practice exams, take timed tests, and track student scores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
